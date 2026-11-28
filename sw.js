@@ -1,5 +1,5 @@
 // Service worker simples: abre offline depois da 1ª visita online.
-const CACHE = 'mc-static-1795894466931';
+const CACHE = 'mc-static-1795897465229';
 const SHELL = ['/', '/index.html', '/app.js', '/config.js', '/theme-init.js', '/manifest.webmanifest', '/favicon.svg'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
